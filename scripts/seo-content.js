@@ -47,10 +47,10 @@ module.exports = {
     intro: "Convert Unix timestamps into readable dates and times, or convert a date back into an epoch value. Helpful when checking logs, database records and API responses.",
     
     faq: [['What is a Unix timestamp?', 'It is the number of seconds since January 1, 1970 UTC, also called epoch time.'], ['Seconds or milliseconds?', 'Many systems use seconds, while JavaScript uses milliseconds. A 10-digit value is usually seconds and a 13-digit value is usually milliseconds.']] },
-  'hash-generator': { title: "SHA-256 & SHA-512 Hash Generator", desc: "Generate SHA-256, SHA-384, SHA-512 and SHA-1 hashes from text in your browser. Useful for checksums and integrity checks.",
-    intro: "Generate SHA-1, SHA-256, SHA-384 or SHA-512 hash values from text. Use them for development tests and basic checksum comparisons; hashes are not encryption.",
-    
-    faq: [['Can a hash be reversed?', 'No. Hash functions are one-way, so the original text cannot be recovered from the hash, although weak inputs can be guessed.'], ['Which algorithm should I use?', 'Prefer SHA-256 or stronger. SHA-1 is considered weak against collisions and should not be used for security purposes.']] },
+  'hash-generator': { title: "SHA-256 Hash Generator Online", desc: "Generate SHA-256, SHA-384, SHA-512 and SHA-1 hashes from text in your browser. Create hash values for checksums and data-integrity comparisons.",
+    intro: "Generate SHA-256, SHA-384, SHA-512 or SHA-1 hash values from text directly in your browser. Compare checksums and development outputs; hashing is not encryption.",
+    steps: ["Enter or paste the text you want to hash.", "Choose a supported algorithm: SHA-256, SHA-384, SHA-512 or SHA-1.", "Generate the hash, then copy the resulting value for your checksum or development workflow."],
+    faq: [['What does a SHA-256 hash generator do?', 'It calculates a fixed-length SHA-256 digest from the text you enter. The same input produces the same digest.'], ['Can I decrypt or reverse a SHA-256 hash?', 'No. Cryptographic hash functions are designed to be one-way. A hash is not encrypted text and cannot be decrypted to recover the original input.'], ['Which hash algorithm should I use?', 'Prefer SHA-256 or stronger for general integrity checks. SHA-1 is considered weak against collisions and should not be used for security-sensitive purposes.']] },
   'json-csv': { title: "JSON to CSV Converter & CSV to JSON Online", desc: "Convert JSON data to CSV or turn CSV rows into JSON. Free online data converter for spreadsheets, APIs and exports.",
     intro: "Convert structured data between JSON and CSV formats. Prepare API data for spreadsheets or turn tabular exports into JSON for development workflows.",
     
