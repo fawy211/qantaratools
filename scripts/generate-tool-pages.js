@@ -130,7 +130,7 @@ const page = tool => {
     <section class="qt-tool-details" aria-labelledby="tool-uses-title">
       <h2 id="tool-uses-title">How to use ${esc(tool.title)}</h2>
       <p>${esc(tool.description)} It is free to use and runs in your browser. Tool behavior can vary by feature, so see the <a href="/privacy.html">Privacy Policy</a> before using sensitive content.</p>
-      <ol>${steps[tool.category].map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <ol>${(c.steps || steps[tool.category]).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <h2 id="faq-title" style="margin-top:22px">Frequently asked questions</h2>
       <div class="qt-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
       <h2 style="margin-top:22px">More ${esc(tool.category)} tools</h2>
