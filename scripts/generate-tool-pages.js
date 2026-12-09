@@ -5,7 +5,6 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const site = 'https://www.qantaratools.com';
-const today = new Date().toISOString().slice(0, 10);
 const tools = JSON.parse(fs.readFileSync(path.join(root, 'tool-pages.json'), 'utf8'));
 const seo = require('./seo-content.js');
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -176,8 +175,8 @@ for (const tool of tools) {
 
 const staticPages = ['/about-us.html', '/faq.html', '/contact.html', '/privacy.html', '/terms.html'];
 const entries = [
-  `  <url><loc>${site}/</loc><lastmod>${today}</lastmod></url>`,
-  ...tools.map(t => `  <url><loc>${site}/tools/${t.id}/</loc><lastmod>${today}</lastmod></url>`),
+  `  <url><loc>${site}/</loc></url>`,
+  ...tools.map(t => `  <url><loc>${site}/tools/${t.id}/</loc></url>`),
   ...staticPages.map(p => `  <url><loc>${site}${p}</loc></url>`)
 ];
 fs.writeFileSync(path.join(root, 'sitemap.xml'),

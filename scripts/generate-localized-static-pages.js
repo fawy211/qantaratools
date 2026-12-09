@@ -315,6 +315,11 @@ if(fs.existsSync(sitemapPath)){
    if(!sitemap.includes('<loc>'+url+'</loc>')) urls.push('  <url><loc>'+url+'</loc></url>');
   }
  }
+ // Arabic static pages are generated separately under /ar/<slug>/.
+ for(const slug of ['about-us','contact','faq','privacy','terms']){
+  const url=site+'/ar/'+slug+'/';
+  if(fs.existsSync(path.join(root,'ar',slug,'index.html')) && !sitemap.includes('<loc>'+url+'</loc>')) urls.push('  <url><loc>'+url+'</loc></url>');
+ }
  if(urls.length) sitemap=sitemap.replace('</urlset>',urls.join('\n')+'\n</urlset>');
  fs.writeFileSync(sitemapPath,sitemap);
 }
