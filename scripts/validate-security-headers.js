@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 function fail(message) {
-  console.error(`FAIL: ${message}`);
+  console.error(\`FAIL: \${message}\`);
   process.exitCode = 1;
 }
 
@@ -14,7 +14,7 @@ let config;
 try {
   config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 } catch (error) {
-  console.error(`FAIL: Could not read valid vercel.json: ${error.message}`);
+  console.error(\`FAIL: Could not read valid vercel.json: \${error.message}\`);
   process.exit(1);
 }
 
@@ -41,9 +41,9 @@ const requiredHeaders = {
 
 for (const [name, expected] of Object.entries(requiredHeaders)) {
   if (headers.get(name) !== expected) {
-    fail(`${name} must be exactly "${expected}".`);
+    fail(\`\${name} must be exactly "\${expected}".\`);
   } else {
-    console.log(`PASS: ${name}`);
+    console.log(\`PASS: \${name}\`);
   }
 }
 
@@ -56,7 +56,7 @@ if (!csp) {
     const tokens = part.trim().split(/\\s+/).filter(Boolean);
     if (!tokens.length) continue;
     const name = tokens.shift().toLowerCase();
-    if (directives.has(name)) fail(`CSP directive "${name}" is duplicated.`);
+    if (directives.has(name)) fail(\`CSP directive "\${name}" is duplicated.\`);
     directives.set(name, tokens);
   }
 
@@ -71,9 +71,9 @@ if (!csp) {
   for (const [name, expectedTokens] of Object.entries(requiredDirectives)) {
     const actual = directives.get(name) || [];
     if (!expectedTokens.every(token => actual.includes(token))) {
-      fail(`CSP directive ${name} must include ${expectedTokens.join(' ')}.`);
+      fail(\`CSP directive \${name} must include \${expectedTokens.join(' ')}.\`);
     } else {
-      console.log(`PASS: CSP ${name}`);
+      console.log(\`PASS: CSP \${name}\`);
     }
   }
 
