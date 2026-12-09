@@ -12,7 +12,8 @@
     "build:css": "tailwindcss -i assets/css/tailwind.input.css -o assets/css/tailwind-local.css --minify",
     "generate:static-pages": "node scripts/generate-localized-static-pages.js",
     "generate:all": "npm run generate:tool-pages && npm run generate:static-pages",
-    "sitemap:check": "node scripts/validate-sitemap.js"
+    "sitemap:check": "node scripts/validate-sitemap.js",
+    "security:headers:check": "node scripts/validate-security-headers.js"
   },
   "dependencies": {
     "express": "^4.21.2"
