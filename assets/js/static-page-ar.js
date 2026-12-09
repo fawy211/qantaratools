@@ -70,6 +70,7 @@
     "The toolkit is general-purpose and is not directed at children. For support or privacy questions, contact":"الموقع مخصص للاستخدام العام وليس موجّهًا للأطفال بشكل خاص. إذا كانت لديك استفسارات تتعلق بالدعم أو الخصوصية، يمكنك التواصل معنا عبر البريد الإلكتروني",
     "Do not email passwords, private keys, or confidential files.":"يُرجى عدم إرسال كلمات المرور أو المفاتيح الخاصة أو الملفات التي تحتوي على معلومات سرية عبر البريد الإلكتروني.",
     "8. Children and contact":"8. خصوصية الأطفال والتواصل معنا",
+    "The site asks for consent before loading Google Analytics 4 to measure visits and understand general usage, using measurement ID G-0CKBXQ6WXX. If you choose “Only necessary,” Analytics is not loaded. You can clear this site’s browser storage to see the choice again. Google may process information such as page views, approximate location, device/browser details, and interaction events according to its policies. The site also uses third-party resources such as Google Fonts, Font Awesome, Tailwind browser assets, PDF/QR/EXIF helper libraries, and a public exchange-rate endpoint. Your browser may contact those providers to retrieve a resource or live data. Their privacy practices and availability are governed by their own policies.":"يطلب الموقع موافقتك قبل تحميل Google Analytics 4 لقياس الزيارات وفهم الاستخدام العام، باستخدام معرّف القياس G-0CKBXQ6WXX. إذا اخترت «الضروري فقط»، فلن يتم تحميل أداة التحليلات. يمكنك مسح مساحة تخزين الموقع في المتصفح لإظهار خيار الموافقة مرة أخرى. وقد تعالج Google معلومات مثل مشاهدات الصفحات والموقع التقريبي وتفاصيل الجهاز والمتصفح وأحداث التفاعل وفقًا لسياساتها. يستخدم الموقع أيضًا موارد من جهات خارجية، مثل Google Fonts وFont Awesome وموارد Tailwind للمتصفح ومكتبات مساعدة لملفات PDF وQR وEXIF ونقطة وصول عامة لأسعار الصرف. قد يتصل متصفحك بمقدمي هذه الخدمات لجلب مورد أو بيانات مباشرة. وتخضع ممارسات الخصوصية ومدى توافر هذه الخدمات لسياسات الجهات المقدمة لها.",
   };
   function walk(root){
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -89,7 +90,16 @@
       var target=new URL(href,location.href);
       if(target.origin!==location.origin) return;
       if(target.pathname==='/index.html') target.pathname='/';
-      if(target.pathname==='/' || /^\/(about-us|contact|faq|privacy|terms)\.html$/.test(target.pathname)){
+      var arabicStaticRoutes={
+        '/about-us.html':'/ar/about-us/',
+        '/contact.html':'/ar/contact/',
+        '/faq.html':'/ar/faq/',
+        '/privacy.html':'/ar/privacy/',
+        '/terms.html':'/ar/terms/'
+      };
+      if(arabicStaticRoutes[target.pathname]){
+        anchor.setAttribute('href',arabicStaticRoutes[target.pathname]+target.hash);
+      }else if(target.pathname==='/'){
         target.searchParams.set('locale','ar');
         anchor.setAttribute('href',target.pathname+'?'+target.searchParams.toString()+target.hash);
       }
