@@ -30,7 +30,7 @@ function render(tool, locale) {
  const related=(groups[tool.category]||[]).filter(x=>x.id!==tool.id).slice(0,4).map(x=>{
  const rr=seo[locale][x.id]; return rr?'<li><a href="/'+locale+'/tools/'+x.id+'/">'+esc(rr.title)+'</a></li>':'';
  }).join('');
- const steps=(l.steps[tool.category]||l.steps['Core & Dev']).map(x=>'<li>'+esc(x)+'</li>').join('');
+ const steps=(Array.isArray(r.steps)&&r.steps.length?r.steps:(l.steps[tool.category]||l.steps['Core & Dev'])).map(x=>'<li>'+esc(x)+'</li>').join('');
  const faq=r.faq.map(x=>'<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('');
  const title=esc(r.title+' | QantaraTools');
  const nav='<a href="/'+locale+'/">'+esc(l.home)+'</a><a href="/'+locale+'/about-us/">'+esc(l.about)+'</a><a href="/'+locale+'/contact/">'+esc(l.contact)+'</a><button type="button" data-theme-toggle aria-label="'+esc(l.themeLight)+'" title="'+esc(l.themeLight)+'"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>';
