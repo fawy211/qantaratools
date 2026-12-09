@@ -35,6 +35,7 @@ jobs:
         run: |
           node --check scripts/seo-locales.js
           node --check scripts/validate-localized-seo.js
+          node --check scripts/validate-sitemap.js
           node --check scripts/generate-tool-pages.js
           node --check scripts/generate-localized-tool-pages.js
           node --check scripts/generate-localized-static-pages.js
@@ -58,6 +59,7 @@ jobs:
           node scripts/generate-localized-static-pages.js
           node scripts/generate-arabic-legal-pages.js
           node scripts/validate-localized-pages.js
+          npm run sitemap:check
       - name: Verify localized page output
         run: |
           expected_tool_count="$(node -e "console.log(require('./tool-pages.json').length)")"
