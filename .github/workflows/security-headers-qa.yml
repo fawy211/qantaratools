@@ -1,0 +1,33 @@
+name: Security Headers Configuration QA
+
+on:
+  pull_request:
+    paths:
+      - 'vercel.json'
+      - 'scripts/validate-security-headers.js'
+      - 'package.json'
+      - '.github/workflows/security-headers-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'vercel.json'
+      - 'scripts/validate-security-headers.js'
+      - 'package.json'
+      - '.github/workflows/security-headers-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-security-headers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate site-wide security header configuration
+        run: npm run security:headers:check
