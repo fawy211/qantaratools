@@ -62,10 +62,23 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --hard origin/main
+          npm install --no-package-lock --no-audit --no-fund
+
+          npm run build:css
+          node scripts/prepare-vendor-assets.js
+          node scripts/generate-tool-pages.js
+          node scripts/generate-localized-tool-pages.js
+          node scripts/generate-localized-static-pages.js
+          node scripts/generate-arabic-legal-pages.js
+          node scripts/validate-localized-pages.js
+
           git add index.html about-us.html contact.html faq.html privacy.html terms.html de fr es ar tools sitemap.xml assets/vendor assets/fonts assets/css/tailwind-local.css
-          if ! git diff --cached --quiet; then
-            git commit -m "Generate localized SEO pages and sitemap [skip ci]"
-            git push origin HEAD:main
-          else
+          if git diff --cached --quiet; then
             echo "Generated pages are already up to date."
+            exit 0
           fi
+
+          git commit -m "Generate localized SEO pages and sitemap [skip ci]"
+          git push origin HEAD:main
