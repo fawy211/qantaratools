@@ -37,7 +37,59 @@ function summarize(report) {
   };
 }
 
-module.exports = (req, res) => {
+async function readRawBody(req) {
+  const chunks = [];
+  let size = 0;
+
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += buffer.length;
+    if (size > MAX_BODY_BYTES) {
+      const error = new Error('Payload too large');
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(buffer);
+  }
+
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+function parsePayload(value) {
+  if (Buffer.isBuffer(value)) value = value.toString('utf8');
+
+  if (typeof value === 'string') {
+    if (Buffer.byteLength(value, 'utf8') > MAX_BODY_BYTES) {
+      const error = new Error('Payload too large');
+      error.statusCode = 413;
+      throw error;
+    }
+    try {
+      value = JSON.parse(value);
+    } catch {
+      const error = new Error('Invalid JSON');
+      error.statusCode = 400;
+      throw error;
+    }
+  }
+
+  if (!value || typeof value !== 'object') {
+    const error = new Error('Invalid report payload');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const serialized = JSON.stringify(value);
+  if (Buffer.byteLength(serialized, 'utf8') > MAX_BODY_BYTES) {
+    const error = new Error('Payload too large');
+    error.statusCode = 413;
+    throw error;
+  }
+
+  return value;
+}
+
+module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).end();
@@ -46,32 +98,24 @@ module.exports = (req, res) => {
   const length = Number(req.headers['content-length'] || 0);
   if (length > MAX_BODY_BYTES) return res.status(413).end();
 
-  let payload = req.body;
-  if (typeof payload === 'string') {
-    if (Buffer.byteLength(payload, 'utf8') > MAX_BODY_BYTES) return res.status(413).end();
-    try {
-      payload = JSON.parse(payload);
-    } catch {
-      return res.status(400).end();
-    }
-  }
-
-  if (!payload || typeof payload !== 'object') return res.status(400).end();
-
-  // Vercel may parse JSON into an object before invoking the handler, so
-  // enforce the limit on the parsed representation as well as raw strings.
-  let serialized;
   try {
-    serialized = JSON.stringify(payload);
-  } catch {
-    return res.status(400).end();
-  }
-  if (Buffer.byteLength(serialized, 'utf8') > MAX_BODY_BYTES) return res.status(413).end();
+    // Vercel's built-in parser handles application/json, but CSP reports may
+    // arrive as application/csp-report or application/reports+json. Those
+    // content types can leave req.body empty, so read the raw stream instead.
+    let input = req.body;
+    if (input === undefined || input === null || input === '') {
+      input = await readRawBody(req);
+    }
 
-  const reports = Array.isArray(payload) ? payload.slice(0, 20) : [payload];
-  for (const report of reports) {
-    console.info('[csp-report]', JSON.stringify(summarize(report)));
-  }
+    const payload = parsePayload(input);
+    const reports = Array.isArray(payload) ? payload.slice(0, 20) : [payload];
 
-  return res.status(204).end();
+    for (const report of reports) {
+      console.info('[csp-report]', JSON.stringify(summarize(report)));
+    }
+
+    return res.status(204).end();
+  } catch (error) {
+    return res.status(error.statusCode === 413 ? 413 : 400).end();
+  }
 };
