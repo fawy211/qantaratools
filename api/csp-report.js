@@ -58,6 +58,16 @@ module.exports = (req, res) => {
 
   if (!payload || typeof payload !== 'object') return res.status(400).end();
 
+  // Vercel may parse JSON into an object before invoking the handler, so
+  // enforce the limit on the parsed representation as well as raw strings.
+  let serialized;
+  try {
+    serialized = JSON.stringify(payload);
+  } catch {
+    return res.status(400).end();
+  }
+  if (Buffer.byteLength(serialized, 'utf8') > MAX_BODY_BYTES) return res.status(413).end();
+
   const reports = Array.isArray(payload) ? payload.slice(0, 20) : [payload];
   for (const report of reports) {
     console.info('[csp-report]', JSON.stringify(summarize(report)));
