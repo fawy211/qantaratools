@@ -58,7 +58,7 @@ module.exports = function cspReportHandler(req, res) {
       type: 'csp-report',
       effectiveDirective: String(report['effective-directive'] || report.effectiveDirective || report['violated-directive'] || 'unknown').slice(0, 100),
       disposition: String(report.disposition || 'report').slice(0, 30),
-      blockedOrigin: safeOrigin(report['blocked-uri'] || report.blockedURL || report.blockedURL),
+      blockedOrigin: safeOrigin(report['blocked-uri'] || report.blockedURL),
       sourceOrigin: safeOrigin(report['source-file'] || report.sourceFile)
     };
     console.log(JSON.stringify(summary));
