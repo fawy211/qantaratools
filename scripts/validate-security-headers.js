@@ -53,7 +53,7 @@ if (!csp) {
 } else {
   const directives = new Map();
   for (const part of csp.split(';')) {
-    const tokens = part.trim().split(/\s+/).filter(Boolean);
+    const tokens = part.trim().split(/\\s+/).filter(Boolean);
     if (!tokens.length) continue;
     const name = tokens.shift().toLowerCase();
     if (directives.has(name)) fail('CSP directive "' + name + '" is duplicated.');
@@ -86,6 +86,12 @@ if (!csp) {
 
   if (csp.includes('*')) {
     fail('CSP must not contain a wildcard source.');
+  }
+
+  if (!directives.has('report-uri') || !directives.get('report-uri').includes('/api/csp-report')) {
+    fail('CSP Report-Only must send violation reports to /api/csp-report.');
+  } else {
+    console.log('PASS: CSP violation reporting endpoint is configured');
   }
 
   const enforced = headers.get('content-security-policy');
