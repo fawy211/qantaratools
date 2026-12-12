@@ -53,7 +53,7 @@ if (!csp) {
 } else {
   const directives = new Map();
   for (const part of csp.split(';')) {
-    const tokens = part.trim().split(/\\s+/).filter(Boolean);
+    const tokens = part.trim().split(/\s+/).filter(Boolean);
     if (!tokens.length) continue;
     const name = tokens.shift().toLowerCase();
     if (directives.has(name)) fail('CSP directive "' + name + '" is duplicated.');
