@@ -99,6 +99,13 @@ if (!csp) {
     console.log('PASS: CSP includes the observed AdSense connection origin');
   }
 
+  const supabaseFunctionSources = directives.get('connect-src') || [];
+  if (!supabaseFunctionSources.includes('https://gvkkmjthrhfnhcfhdasf.supabase.co')) {
+    fail('CSP connect-src must allow the configured Supabase Edge Function origin.');
+  } else {
+    console.log('PASS: CSP includes the configured Supabase Edge Function origin');
+  }
+
   const reportUri = directives.get('report-uri') || [];
   if (!reportUri.includes('/api/csp-report')) {
     fail('CSP report-uri must point to /api/csp-report.');
