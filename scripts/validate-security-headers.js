@@ -88,6 +88,12 @@ if (!csp) {
     fail('CSP must not contain a wildcard source.');
   }
 
+  if (!directives.has('report-uri') || !directives.get('report-uri').includes('/api/csp-report')) {
+    fail('CSP Report-Only must send violation reports to /api/csp-report.');
+  } else {
+    console.log('PASS: CSP violation reporting endpoint is configured');
+  }
+
   const enforced = headers.get('content-security-policy');
   if (enforced) {
     fail('Do not enable enforcing CSP until Report-Only violations have been reviewed.');

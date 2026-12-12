@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'vercel.json'
+      - 'api/csp-report.js'
       - 'scripts/validate-security-headers.js'
       - 'package.json'
       - '.github/workflows/security-headers-qa.yml'
@@ -29,5 +30,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate CSP report collector syntax
+        run: node --check api/csp-report.js
       - name: Validate site-wide security header configuration
         run: npm run security:headers:check
