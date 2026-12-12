@@ -99,8 +99,8 @@ if (!csp) {
     console.log('PASS: CSP includes the observed AdSense connection origin');
   }
 
-  const connectionSources = directives.get('connect-src') || [];
-  if (!connectionSources.includes('https://gvkkmjthrhfnhcfhdasf.supabase.co')) {
+  const supabaseFunctionSources = directives.get('connect-src') || [];
+  if (!supabaseFunctionSources.includes('https://gvkkmjthrhfnhcfhdasf.supabase.co')) {
     fail('CSP connect-src must allow the configured Supabase Edge Function origin.');
   } else {
     console.log('PASS: CSP includes the configured Supabase Edge Function origin');
