@@ -9,7 +9,8 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-const configPath = path.join(__dirname, '..', 'vercel.json');
+const root = path.join(__dirname, '..');
+const configPath = path.join(root, 'vercel.json');
 let config;
 try {
   config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
@@ -53,7 +54,7 @@ if (!csp) {
 } else {
   const directives = new Map();
   for (const part of csp.split(';')) {
-    const tokens = part.trim().split(/\s+/).filter(Boolean);
+    const tokens = part.trim().split(/\\s+/).filter(Boolean);
     if (!tokens.length) continue;
     const name = tokens.shift().toLowerCase();
     if (directives.has(name)) fail('CSP directive "' + name + '" is duplicated.');
@@ -82,6 +83,19 @@ if (!csp) {
     fail('CSP script-src must allow the configured AdSense bootstrap origin.');
   } else {
     console.log('PASS: CSP includes the configured AdSense bootstrap origin');
+  }
+
+  const reportUri = directives.get('report-uri') || [];
+  if (!reportUri.includes('/api/csp-report')) {
+    fail('CSP report-uri must point to /api/csp-report.');
+  } else {
+    console.log('PASS: CSP report-uri is configured');
+  }
+
+  if (!fs.existsSync(path.join(root, 'api', 'csp-report.js'))) {
+    fail('CSP report endpoint api/csp-report.js is missing.');
+  } else {
+    console.log('PASS: CSP report endpoint exists');
   }
 
   if (csp.includes('*')) {
