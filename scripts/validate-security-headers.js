@@ -85,6 +85,13 @@ if (!csp) {
     console.log('PASS: CSP includes the configured AdSense bootstrap origin');
   }
 
+  const imageSources = directives.get('img-src') || [];
+  if (!imageSources.includes('https://pagead2.googlesyndication.com')) {
+    fail('CSP img-src must allow the observed AdSense image origin.');
+  } else {
+    console.log('PASS: CSP includes the observed AdSense image origin');
+  }
+
   const reportUri = directives.get('report-uri') || [];
   if (!reportUri.includes('/api/csp-report')) {
     fail('CSP report-uri must point to /api/csp-report.');
