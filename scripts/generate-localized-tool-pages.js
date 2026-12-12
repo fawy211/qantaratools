@@ -57,8 +57,8 @@ function renderHome(locale) {
  let html=fs.readFileSync(homePath,'utf8');
  const meta={
   de:{title:'Kostenlose Online-Tools | QantaraTools',desc:'Kostenlose Browser-Tools für PDF-Dateien, Text, Bilder, Entwicklung und alltägliche Aufgaben. Schnell, praktisch und mit lokaler Verarbeitung auf deinem Gerät.',og:'de_DE'},
-  fr:{title:'Outils en ligne gratuits pour PDF, texte, images et travail | QantaraTools',desc:'Des outils gratuits dans le navigateur pour les PDF, le texte, les images, le développement et les tâches quotidiennes. Rapides et avec traitement local sur votre appareil.',og:'fr_FR'},
-  es:{title:'Herramientas online gratuitas para PDF, texto, imágenes y trabajo | QantaraTools',desc:'Herramientas gratuitas en el navegador para PDF, texto, imágenes, desarrollo y tareas cotidianas. Rápidas y con procesamiento local en tu dispositivo.',og:'es_ES'}
+  fr:{title:'Outils gratuits en ligne | QantaraTools',desc:'Des outils gratuits pour PDF, texte, images et développement. Utilisez-les dans votre navigateur, avec traitement local sur votre appareil.',og:'fr_FR'},
+  es:{title:'Herramientas online gratuitas | QantaraTools',desc:'Herramientas gratuitas para PDF, texto, imágenes y desarrollo. Úsalas en tu navegador con procesamiento local en tu dispositivo.',og:'es_ES'}
  }[locale];
  if(!meta) throw new Error('Unsupported homepage locale: '+locale);
  html=html.replace(/<html\b[^>]*>/i,'<html dir="ltr" lang="'+locale+'">');
