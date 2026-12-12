@@ -92,6 +92,13 @@ if (!csp) {
     console.log('PASS: CSP includes the observed AdSense image origin');
   }
 
+  const connectionSources = directives.get('connect-src') || [];
+  if (!connectionSources.includes('https://pagead2.googlesyndication.com')) {
+    fail('CSP connect-src must allow the observed AdSense connection origin.');
+  } else {
+    console.log('PASS: CSP includes the observed AdSense connection origin');
+  }
+
   const reportUri = directives.get('report-uri') || [];
   if (!reportUri.includes('/api/csp-report')) {
     fail('CSP report-uri must point to /api/csp-report.');
